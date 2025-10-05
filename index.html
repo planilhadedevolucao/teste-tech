@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech-Celulares - Assistência Técnica Especializada</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="gradient-bg text-white shadow-lg sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-bold animate-slideIn">
+                    <i class="fas fa-mobile-alt mr-2"></i>Tech-Celulares
+                </div>
+                <div class="hidden md:flex space-x-6 animate-fadeInUp">
+                    <a href="#home" class="hover:text-yellow-300 transition duration-300">Início</a>
+                     <a href="acessorio.html" class="hover:text-yellow-300 transition duration-300">Acessorios</a>
+                    <a href="#services" class="hover:text-yellow-300 transition duration-300">Serviços</a>
+                    <a href="#about" class="hover:text-yellow-300 transition duration-300">Sobre</a>
+                    <a href="#testimonials" class="hover:text-yellow-300 transition duration-300">Depoimentos</a>
+                      <a href="#contact" class="block text-white hover:text-yellow-300 transition duration-300" onclick="closeMobileMenu()">Orçamentos</a>
+                    <a href="#animate-fadeInUp" class="hover:text-yellow-300 transition duration-300">Contato</a>
+                </div>
+                <button id="mobileMenuBtn" class="md:hidden text-white">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden md:hidden bg-white bg-opacity-10 backdrop-filter backdrop-blur-lg mt-4 rounded-lg">
+                <div class="px-6 py-4 space-y-4">
+                    <a href="#home" class="block text-white hover:text-yellow-300 transition duration-300" onclick="closeMobileMenu()">Início</a>
+                    <a href="acessorio.html" class="block text-white hover:text-yellow-300 transition duration-300" onclick="closeMobileMenu()">Acessorios</a>
+                    <a href="#services" class="block text-white hover:text-yellow-300 transition duration-300" onclick="closeMobileMenu()">Serviços</a>
+                    <a href="#about" class="block text-white hover:text-yellow-300 transition duration-300" onclick="closeMobileMenu()">Sobre</a>
+                    <a href="#testimonials" class="block text-white hover:text-yellow-300 transition duration-300" onclick="closeMobileMenu()">Depoimentos</a>
+                    <a href="#contact" class="block text-white hover:text-yellow-300 transition duration-300" onclick="closeMobileMenu()">Orçamentos</a>
+                    <a href="#animate-fadeInUp" class="block text-white hover:text-yellow-300 transition duration-300" onclick="closeMobileMenu()">Contato</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section with Carousel -->
+    <section id="home" class="relative">
+        <div class="carousel-container h-screen min-h-[500px] max-h-[800px]">
+            <div class="carousel-track" id="heroCarousel">
+                <!-- Slide 1 -->
+                <div class="carousel-slide gradient-bg flex items-center justify-center text-white">
+                    <div class="container mx-auto px-4 sm:px-6 text-center">
+                        <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 sm:mb-6 animate-fadeInUp leading-tight">
+                            Conserto de Celulares
+                        </h1>
+                        <p class="text-lg sm:text-xl md:text-2xl mb-6 sm:mb-8 animate-fadeInUp px-4" style="animation-delay: 0.2s;">
+                            Especialistas em reparos rápidos e confiáveis
+                        </p>
+                        <button onclick="scrollToSection('services')" class="bg-yellow-500 hover:bg-yellow-600 text-black px-6 sm:px-8 py-3 sm:py-4 rounded-full text-base sm:text-lg font-semibold transition duration-300 animate-bounce-custom">
+                            Ver Serviços
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Slide 2 -->
+                <div class="carousel-slide bg-gradient-to-r from-purple-600 to-blue-600 flex items-center justify-center text-white">
+                    <div class="container mx-auto px-4 sm:px-6 text-center">
+                        <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 sm:mb-6 leading-tight">
+                            Garantia de 90 Dias
+                        </h1>
+                        <p class="text-lg sm:text-xl md:text-2xl mb-6 sm:mb-8 px-4">
+                            Todos os nossos serviços com garantia estendida
+                        </p>
+                        <button onclick="scrollToSection('contact')" class="bg-green-500 hover:bg-green-600 text-white px-6 sm:px-8 py-3 sm:py-4 rounded-full text-base sm:text-lg font-semibold transition duration-300">
+                            Solicitar Orçamento
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Slide 3 -->
+                <div class="carousel-slide bg-gradient-to-r from-green-600 to-teal-600 flex items-center justify-center text-white">
+                    <div class="container mx-auto px-4 sm:px-6 text-center">
+                        <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold mb-4 sm:mb-6 leading-tight">
+                            Atendimento 24h
+                        </h1>
+                        <p class="text-lg sm:text-xl md:text-2xl mb-6 sm:mb-8 px-4">
+                            Suporte via WhatsApp a qualquer hora
+                        </p>
+                        <button onclick="openWhatsApp()" class="bg-white hover:bg-gray-100 text-green-600 px-6 sm:px-8 py-3 sm:py-4 rounded-full text-base sm:text-lg font-semibold transition duration-300">
+                            <i class="fab fa-whatsapp mr-2"></i>Falar no WhatsApp
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Carousel Controls -->
+        <button onclick="previousSlide()" class="absolute left-2 sm:left-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-20 hover:bg-opacity-30 text-white p-2 sm:p-3 rounded-full transition duration-300 z-10">
+            <i class="fas fa-chevron-left text-sm sm:text-base"></i>
+        </button>
+        <button onclick="nextSlide()" class="absolute right-2 sm:right-4 top-1/2 transform -translate-y-1/2 bg-white bg-opacity-20 hover:bg-opacity-30 text-white p-2 sm:p-3 rounded-full transition duration-300 z-10">
+            <i class="fas fa-chevron-right text-sm sm:text-base"></i>
+        </button>
+        
+        <!-- Carousel Indicators -->
+        <div class="absolute bottom-4 sm:bottom-8 left-1/2 transform -translate-x-1/2 flex space-x-2">
+            <button onclick="goToSlide(0)" class="carousel-indicator w-2 h-2 sm:w-3 sm:h-3 bg-white bg-opacity-50 rounded-full transition duration-300"></button>
+            <button onclick="goToSlide(1)" class="carousel-indicator w-2 h-2 sm:w-3 sm:h-3 bg-white bg-opacity-50 rounded-full transition duration-300"></button>
+            <button onclick="goToSlide(2)" class="carousel-indicator w-2 h-2 sm:w-3 sm:h-3 bg-white bg-opacity-50 rounded-full transition duration-300"></button>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold gradient-text mb-4">Nossos Serviços</h2>
+                <p class="text-xl text-gray-600">Soluções completas para seu smartphone</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Service Card 1 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg p-8 text-center border border-gray-100">
+                    <div class="service-icon text-5xl text-blue-600 mb-6">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Troca de Tela</h3>
+                    <p class="text-gray-600 mb-6">Substituição de displays LCD e OLED com garantia de qualidade original.</p>
+                    <div class="text-3xl font-bold text-green-600 mb-4">R$ 89,90</div>
+                    <button onclick="selectService('Troca de Tela', 89.90)" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-full transition duration-300">
+                        Solicitar Orçamento
+                    </button>
+                </div>
+                
+                <!-- Service Card 2 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg p-8 text-center border border-gray-100">
+                    <div class="service-icon text-5xl text-green-600 mb-6">
+                        <i class="fas fa-battery-half"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Troca de Bateria</h3>
+                    <p class="text-gray-600 mb-6">Baterias originais com maior durabilidade e performance.</p>
+                    <div class="text-3xl font-bold text-green-600 mb-4">R$ 69,90</div>
+                    <button onclick="selectService('Troca de Bateria', 69.90)" class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-full transition duration-300">
+                        Solicitar Orçamento
+                    </button>
+                </div>
+                
+                <!-- Service Card 3 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg p-8 text-center border border-gray-100">
+                    <div class="service-icon text-5xl text-purple-600 mb-6">
+                        <i class="fas fa-water"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Reparo Água</h3>
+                    <p class="text-gray-600 mb-6">Limpeza e recuperação de aparelhos com danos por líquidos.</p>
+                    <div class="text-3xl font-bold text-green-600 mb-4">R$ 129,90</div>
+                    <button onclick="selectService('Reparo Água', 129.90)" class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-3 rounded-full transition duration-300">
+                        Solicitar Orçamento
+                    </button>
+                </div>
+                
+                <!-- Service Card 4 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg p-8 text-center border border-gray-100">
+                    <div class="service-icon text-5xl text-red-600 mb-6">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Reparo Placa</h3>
+                    <p class="text-gray-600 mb-6">Soldagem e reparo de componentes da placa-mãe.</p>
+                    <div class="text-3xl font-bold text-green-600 mb-4">R$ 199,90</div>
+                    <button onclick="selectService('Reparo Placa', 199.90)" class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-full transition duration-300">
+                        Solicitar Orçamento
+                    </button>
+                </div>
+                
+                <!-- Service Card 5 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg p-8 text-center border border-gray-100">
+                    <div class="service-icon text-5xl text-yellow-600 mb-6">
+                        <i class="fas fa-unlock-alt"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Desbloqueio</h3>
+                    <p class="text-gray-600 mb-6">Remoção de bloqueios e formatação segura.</p>
+                    <div class="text-3xl font-bold text-green-600 mb-4">R$ 49,90</div>
+                    <button onclick="selectService('Desbloqueio', 49.90)" class="bg-yellow-600 hover:bg-yellow-700 text-white px-6 py-3 rounded-full transition duration-300">
+                        Solicitar Orçamento
+                    </button>
+                </div>
+                
+                <!-- Service Card 6 -->
+                <div class="card-hover bg-white rounded-xl shadow-lg p-8 text-center border border-gray-100">
+                    <div class="service-icon text-5xl text-indigo-600 mb-6">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Manutenção</h3>
+                    <p class="text-gray-600 mb-6">Limpeza completa e otimização do sistema.</p>
+                    <div class="text-3xl font-bold text-green-600 mb-4">R$ 39,90</div>
+                    <button onclick="selectService('Manutenção', 39.90)" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-full transition duration-300">
+                        Solicitar Orçamento
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="py-20 gradient-bg">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">Veja Nosso Trabalho</h2>
+                <p class="text-xl text-white opacity-90">Profissionalismo e qualidade em cada reparo</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8"> 
+                <div class="bg-white bg-opacity-10 backdrop-filter backdrop-blur-lg rounded-xl p-6">
+                    <div class="aspect-video bg-gray-800 rounded-lg mb-4 flex items-center justify-center">    
+                        <div class="video-responsive">
+                     <iframe src="videos/vd.mp4"  preload="none" frameborder="0" allowfullscreen> </iframe> 
+                        <div class="text-center text-white"></div>
+                            <p class="text-lg">Vídeo: Processo de Troca de Tela</p>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Troca de Display</h3>
+                    <p class="text-white opacity-80">Veja como realizamos a troca de tela com precisão e cuidado.</p>
+                </div>
+               
+                <div class="bg-white bg-opacity-10 backdrop-filter backdrop-blur-lg rounded-xl p-6">
+                    <div class="aspect-video bg-gray-800 rounded-lg mb-4 flex items-center justify-center">
+                    <div class="video-responsive">
+                     <iframe src="videos/vd.mp4" preload="none" frameborder="0" allowfullscreen></iframe>  
+                        <div class="text-center text-white">  
+                        </div>
+                            <p class="text-lg">Vídeo: Reparo de Placa-Mãe</p>
+                            <p class="text-sm opacity-70"></p>
+                        </div>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Reparo Avançado</h3>
+                    <p class="text-white opacity-80">Nossos técnicos especializados em microsoldagem.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="animate-slideIn">
+                    <h2 class="text-4xl md:text-5xl font-bold gradient-text mb-6">Sobre a Tech-Celulares</h2>
+                    <p class="text-lg text-gray-600 mb-6">
+                        Com mais de 10 anos de experiência no mercado, somos especialistas em assistência técnica para smartphones. Nossa equipe é formada por técnicos certificados e utilizamos apenas peças originais ou de alta qualidade.
+                    </p>
+                    <div class="grid grid-cols-2 gap-6 mb-8">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-blue-600 mb-2">5000+</div>
+                            <div class="text-gray-600">Reparos Realizados</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-green-600 mb-2">98%</div>
+                            <div class="text-gray-600">Satisfação</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-purple-600 mb-2">90 dias</div>
+                            <div class="text-gray-600">Garantia</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-red-600 mb-2">24h</div>
+                            <div class="text-gray-600">Suporte</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="animate-float">
+                    <div class="bg-gradient-to-r from-blue-500 to-purple-600 rounded-xl p-8 text-white text-center">
+                        <i class="fas fa-award text-6xl mb-6"></i>
+                        <h3 class="text-2xl font-bold mb-4">Certificação Técnica</h3>
+                        <p class="mb-6">Técnicos certificados pelas principais marcas do mercado</p>
+                        <div class="flex justify-center space-x-4">
+                            <i class="fab fa-apple text-3xl"></i>
+                            <i class="fab fa-android text-3xl"></i>
+                            <i class="fas fa-mobile-alt text-3xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 gradient-bg">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">Depoimentos</h2>
+                <p class="text-xl text-white opacity-90">O que nossos clientes dizem sobre nós</p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="testimonial-card rounded-xl p-8 text-white animate-fadeInUp">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-yellow-500 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Maria Silva</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="italic">"Excelente atendimento! Meu iPhone ficou como novo após a troca da tela. Recomendo muito!"</p>
+                </div>
+                
+                <div class="testimonial-card rounded-xl p-8 text-white animate-fadeInUp" style="animation-delay: 0.2s;">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">João Santos</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="italic">"Serviço rápido e preço justo. Conseguiram recuperar meu celular que caiu na água!"</p>
+                </div>
+                
+                <div class="testimonial-card rounded-xl p-8 text-white animate-fadeInUp" style="animation-delay: 0.4s;">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold">Ana Costa</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="italic">"Profissionais muito competentes. A garantia de 90 dias me deu total segurança!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Quote Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-bold gradient-text mb-4">Solicite seu Orçamento</h2>
+                <p class="text-xl text-gray-600">Preencha os dados e receba um orçamento personalizado</p>
+            </div>
+            
+            <div class="max-w-2xl mx-auto">
+                <form id="quoteForm" class="bg-gray-50 rounded-xl p-8 shadow-lg">
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Nome Completo</label>
+                            <input type="text" id="customerName" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Telefone</label>
+                            <input type="tel" id="customerPhone" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
+                        </div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Marca do Celular</label>
+                            <select id="phoneBrand" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
+                                <option value="">Selecione a marca</option>
+                                <option value="Apple">Apple</option>
+                                <option value="Samsung">Samsung</option>
+                                <option value="Xiaomi">Xiaomi</option>
+                                <option value="Motorola">Motorola</option>
+                                <option value="LG">LG</option>
+                                <option value="Huawei">Huawei</option>
+                                <option value="Outro">Outro</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">Modelo</label>
+                            <input type="text" id="phoneModel" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Ex: iPhone 12, Galaxy S21" required>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-semibold mb-2">Serviço Desejado</label>
+                        <select id="serviceType" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
+                            <option value="">Selecione o serviço</option>
+                            <option value="Troca de Tela - R$ 89,90">Troca de Tela </option>
+                            <option value="Troca de Bateria - R$ 69,90">Troca de Bateria </option>
+                            <option value="Reparo Água - R$ 129,90">Reparo Água </option>
+                            <option value="Reparo Placa - R$ 199,90">Reparo Placa </option>
+                            <option value="Desbloqueio - R$ 49,90">Desbloqueio </option>
+                            <option value="Troca de Conector - R$ 50,00">Troca de Conector - R$ 50,00</option>
+                              <option value="Desbloqueio de Conta Google - Icloud - R$ 39,90">Desbloqueio de Conta Google - Icloud - R$ 39,90 </option>
+                                <option value="Manutenção - R$ 39,90">Manutenção </option>
+                            <option value="Orçamento Personalizado">Orçamento Personalizado</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-semibold mb-2">Descrição do Problema</label>
+                        <textarea id="problemDescription" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Descreva detalhadamente o problema do seu celular..."></textarea>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button type="submit" class="bg-green-600 hover:bg-green-700 text-white px-8 py-4 rounded-full text-lg font-semibold transition duration-300 animate-pulse-custom">
+                            <i class="fab fa-whatsapp mr-2"></i>Enviar Orçamento via WhatsApp
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white relative overflow-hidden">
+        <div class="footer-wave"></div>
+        <div class="container mx-auto px-6 py-16">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="animate-slideIn">
+                    <h3 class="text-2xl font-bold mb-6">
+                        <i class="fas fa-mobile-alt mr-2"  id="animate-fadeInUp"></i>Tech-Celulares
+                    </h3>
+                    <p class="text-gray-400 mb-6">Especialistas em assistência técnica para smartphones com mais de 10 anos de experiência.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" onclick="openWhatsApp()" class="bg-green-600 hover:bg-green-700 p-3 rounded-full transition duration-300 animate-bounce-custom">
+                            <i class="fab fa-whatsapp text-xl"></i>
+                        </a>
+                        <a href="#" onclick="openInstagram()" class="bg-pink-600 hover:bg-pink-700 p-3 rounded-full transition duration-300 animate-bounce-custom" style="animation-delay: 0.2s;">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="animate-fadeInUp">
+                    <h4 class="text-xl font-semibold mb-6">Serviços</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><a href="#" class="hover:text-white transition duration-300">Troca de Tela</a></li>
+                        <li><a href="#" class="hover:text-white transition duration-300">Troca de Bateria</a></li>
+                        <li><a href="#" class="hover:text-white transition duration-300">Reparo Água</a></li>
+                        <li><a href="#" class="hover:text-white transition duration-300">Reparo Placa</a></li>
+                        <li><a href="#" class="hover:text-white transition duration-300">Desbloqueio</a></li>
+                    </ul>
+                </div>
+                
+                <div class="animate-fadeInUp" style="animation-delay: 0.2s;">
+                    <h4 class="text-xl font-semibold mb-6">Contato</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li><i class="fas fa-map-marker-alt mr-2"></i>Rua das Tecnologias, 123</li>
+                        <li><i class="fas fa-phone mr-2"></i>(71) 982894414</li>
+                        <li><i class="fas fa-envelope mr-2"></i>contato@techcell.com</li>
+                        <li><i class="fas fa-clock mr-2"></i>Seg-Sex: 8h-18h</li>
+                    </ul>
+                </div>
+                
+                <div class="animate-fadeInUp" style="animation-delay: 0.4s;">
+                    <h4 class="text-xl font-semibold mb-6">Horário</h4>
+                    <ul class="space-y-3 text-gray-400">
+                        <li>Segunda - Sexta: 8:00 - 18:00</li>
+                        <li>Sábado: 8:00 - 14:00</li>
+                        <li>Domingo: Fechado</li>
+                        <li class="text-green-400 font-semibold">
+                            <i class="fab fa-whatsapp mr-2"></i>WhatsApp 24h
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 Tech-Celulares. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float Button -->
+    <div class="whatsapp-float">
+        <button onclick="openWhatsApp()" class="bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-lg transition duration-300">
+            <i class="fab fa-whatsapp text-2xl"></i>
+        </button>
+    </div>
+<script src="scripts/script.js"></script>
+      </body>
+</html>
